@@ -2,7 +2,7 @@
 
 A browser-based tool that generates custom CSS for OBS live chat overlays. Pick a preset or tweak everything by hand, preview it live, then copy or download the CSS and drop it into OBS. No build step, no server, no data leaves your browser.
 
-**[Live demo](#)** —
+**[Live demo](https://itsrickyboi.github.io/CSSGeneratorOBS/)**
 
 ## Features
 
