@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OBS Chat CSS Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Rubik:wght@400;500;600;700&family=Bebas+Neue&family=Caveat:wght@500;600;700&family=Pacifico&family=Fredoka:wght@400;500;600;700&family=Baloo+2:wght@400;500;600;700&family=Comfortaa:wght@400;500;600;700&family=Orbitron:wght@500;600;700&family=Rajdhani:wght@500;600;700&family=Press+Start+2P&family=VT323&family=Silkscreen&family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar__brand">
+      <span class="rec-dot" aria-hidden="true"></span>
+      <span class="topbar__title">CHAT<span class="topbar__title-accent">CSS</span></span>
+    </div>
+    <p class="topbar__subtitle">Overlay CSS generator for OBS live chat widgets</p>
+  </header>
+
+  <main class="layout">
+
+    <!-- LEFT: Controls -->
+    <section class="panel controls" aria-label="Style controls">
+
+      <div class="panel__section">
+        <h2 class="panel__heading"><span class="panel__index">01</span> Presets</h2>
+        <div class="preset-tabs" id="presetTabs" role="tablist"></div>
+        <div class="preset-grid" id="presetGrid"></div>
+      </div>
+
+      <details class="panel__section control-accordion" open>
+        <summary class="panel__heading"><span class="panel__index">02</span> Typography</summary>
+
+        <label class="field">
+          <span class="field__label">Font family</span>
+          <select id="fontFamily" class="input">
+            <optgroup label="Sans">
+              <option value="'Inter', sans-serif">Inter</option>
+              <option value="'Poppins', sans-serif">Poppins</option>
+              <option value="'Nunito', sans-serif">Nunito</option>
+              <option value="'DM Sans', sans-serif">DM Sans</option>
+              <option value="'Rubik', sans-serif">Rubik</option>
+              <option value="'Space Grotesk', sans-serif">Space Grotesk (geometric)</option>
+              <option value="Verdana, sans-serif">Verdana</option>
+            </optgroup>
+            <optgroup label="Kawaii / Rounded">
+              <option value="'Fredoka', sans-serif">Fredoka</option>
+              <option value="'Baloo 2', sans-serif">Baloo 2</option>
+              <option value="'Comfortaa', sans-serif">Comfortaa</option>
+              <option value="'Quicksand', sans-serif">Quicksand</option>
+            </optgroup>
+            <optgroup label="Futuristic">
+              <option value="'Orbitron', sans-serif">Orbitron</option>
+              <option value="'Rajdhani', sans-serif">Rajdhani</option>
+              <option value="'JetBrains Mono', monospace">JetBrains Mono (mono)</option>
+            </optgroup>
+            <optgroup label="Retro / Pixel">
+              <option value="'Press Start 2P', monospace">Press Start 2P (pixel)</option>
+              <option value="'VT323', monospace">VT323 (pixel)</option>
+              <option value="'Silkscreen', monospace">Silkscreen (pixel)</option>
+            </optgroup>
+            <optgroup label="Elegant / Serif">
+              <option value="'Playfair Display', serif">Playfair Display</option>
+              <option value="'Cormorant Garamond', serif">Cormorant Garamond</option>
+              <option value="Georgia, serif">Georgia</option>
+            </optgroup>
+            <optgroup label="Handwritten / Fun">
+              <option value="'Caveat', cursive">Caveat (handwritten)</option>
+              <option value="'Pacifico', cursive">Pacifico (script)</option>
+              <option value="'Bebas Neue', sans-serif">Bebas Neue (display)</option>
+              <option value="'Comic Sans MS', cursive">Comic Sans</option>
+            </optgroup>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field__label">Font size <output id="fontSizeOut" class="field__value"></output></span>
+          <input type="range" id="fontSize" class="input input--range" min="12" max="36" step="1" />
+        </label>
+
+        <label class="field">
+          <span class="field__label">Font weight</span>
+          <select id="fontWeight" class="input">
+            <option value="400">Regular</option>
+            <option value="500">Medium</option>
+            <option value="600">Semibold</option>
+            <option value="700">Bold</option>
+          </select>
+        </label>
+
+        <div class="field-row">
+          <label class="field field--inline">
+            <span class="field__label">Text color</span>
+            <input type="color" id="textColor" class="input input--color" />
+          </label>
+          <label class="field field--inline">
+            <span class="field__label">Username color</span>
+            <input type="color" id="usernameColor" class="input input--color" />
+          </label>
+        </div>
+
+        <label class="field field--checkbox">
+          <input type="checkbox" id="usernameBold" />
+          <span class="field__label">Bold usernames</span>
+        </label>
+      </details>
+
+      <details class="panel__section control-accordion">
+        <summary class="panel__heading"><span class="panel__index">03</span> Message box</summary>
+
+        <div class="field-row">
+          <label class="field field--inline">
+            <span class="field__label">Background</span>
+            <input type="color" id="bgColor" class="input input--color" />
+          </label>
+          <label class="field field--inline">
+            <span class="field__label">Opacity <output id="bgOpacityOut" class="field__value"></output></span>
+            <input type="range" id="bgOpacity" class="input input--range" min="0" max="100" step="1" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="field__label">Border radius <output id="borderRadiusOut" class="field__value"></output></span>
+          <input type="range" id="borderRadius" class="input input--range" min="0" max="30" step="1" />
+        </label>
+
+        <label class="field">
+          <span class="field__label">Padding <output id="paddingOut" class="field__value"></output></span>
+          <input type="range" id="padding" class="input input--range" min="0" max="24" step="1" />
+        </label>
+
+        <label class="field">
+          <span class="field__label">Gap between messages <output id="messageGapOut" class="field__value"></output></span>
+          <input type="range" id="messageGap" class="input input--range" min="0" max="24" step="1" />
+        </label>
+
+        <label class="field field--checkbox">
+          <input type="checkbox" id="showShadow" />
+          <span class="field__label">Drop shadow on text</span>
+        </label>
+
+        <label class="field field--checkbox">
+          <input type="checkbox" id="glow" />
+          <span class="field__label">Glow effect on username</span>
+        </label>
+      </details>
+
+      <details class="panel__section control-accordion">
+        <summary class="panel__heading"><span class="panel__index">04</span> Motion</summary>
+
+        <label class="field">
+          <span class="field__label">New message animation</span>
+          <select id="animation" class="input">
+            <option value="none">None</option>
+            <option value="fade">Fade in</option>
+            <option value="slide">Slide up</option>
+            <option value="slideRight">Slide from right</option>
+            <option value="pop">Pop (scale bounce)</option>
+            <option value="bounce">Bounce in</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field__label">Animation speed <output id="animSpeedOut" class="field__value"></output></span>
+          <input type="range" id="animSpeed" class="input input--range" min="100" max="1000" step="50" />
+        </label>
+
+        <label class="field">
+          <span class="field__label">Max visible messages <output id="maxMessagesOut" class="field__value"></output></span>
+          <input type="range" id="maxMessages" class="input input--range" min="3" max="15" step="1" />
+        </label>
+      </details>
+
+      <details class="panel__section control-accordion">
+        <summary class="panel__heading"><span class="panel__index">05</span> Profile picture</summary>
+
+        <label class="field field--checkbox">
+          <input type="checkbox" id="avatarEnabled" />
+          <span class="field__label">Show profile picture</span>
+        </label>
+
+        <label class="field">
+          <span class="field__label">Shape</span>
+          <select id="avatarShape" class="input">
+            <option value="circle">Circle</option>
+            <option value="rounded">Rounded square</option>
+            <option value="square">Square</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field__label">Size <output id="avatarSizeOut" class="field__value"></output></span>
+          <input type="range" id="avatarSize" class="input input--range" min="16" max="56" step="1" />
+        </label>
+
+        <div class="field-row">
+          <label class="field field--inline">
+            <span class="field__label">Border width <output id="avatarBorderWidthOut" class="field__value"></output></span>
+            <input type="range" id="avatarBorderWidth" class="input input--range" min="0" max="6" step="1" />
+          </label>
+          <label class="field field--inline">
+            <span class="field__label">Border color</span>
+            <input type="color" id="avatarBorderColor" class="input input--color" />
+          </label>
+        </div>
+
+        <label class="field field--checkbox">
+          <input type="checkbox" id="avatarGlow" />
+          <span class="field__label">Glow around picture</span>
+        </label>
+      </details>
+
+      <details class="panel__section control-accordion">
+        <summary class="panel__heading"><span class="panel__index">06</span> Mod styling</summary>
+        <p class="hint">Add class <code>chat-message--mod</code> to a message and <code>mod-badge</code> to a badge element in your chat widget's HTML to use these.</p>
+
+        <div class="field-row">
+          <label class="field field--inline">
+            <span class="field__label">Mod name color</span>
+            <input type="color" id="modNameColor" class="input input--color" />
+          </label>
+          <label class="field field--inline">
+            <span class="field__label">Mod badge color</span>
+            <input type="color" id="modBadgeColor" class="input input--color" />
+          </label>
+        </div>
+
+        <label class="field field--checkbox">
+          <input type="checkbox" id="modBold" />
+          <span class="field__label">Bold mod messages</span>
+        </label>
+      </details>
+
+      <details class="panel__section control-accordion">
+        <summary class="panel__heading"><span class="panel__index">07</span> Superchat / donation styling</summary>
+        <p class="hint">Add class <code>chat-message--superchat</code> to a message and <code>superchat-amount</code> to the amount element in your chat widget's HTML to use these.</p>
+
+        <div class="field-row">
+          <label class="field field--inline">
+            <span class="field__label">Background</span>
+            <input type="color" id="superchatBg" class="input input--color" />
+          </label>
+          <label class="field field--inline">
+            <span class="field__label">Text color</span>
+            <input type="color" id="superchatTextColor" class="input input--color" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="field__label">Amount color</span>
+          <input type="color" id="superchatAmountColor" class="input input--color" />
+        </label>
+
+        <label class="field">
+          <span class="field__label">Size boost <output id="superchatScaleOut" class="field__value"></output></span>
+          <input type="range" id="superchatScale" class="input input--range" min="100" max="140" step="1" />
+        </label>
+
+        <label class="field field--checkbox">
+          <input type="checkbox" id="superchatGlow" />
+          <span class="field__label">Glow / highlight border</span>
+        </label>
+      </details>
+
+      <details class="panel__section control-accordion">
+        <summary class="panel__heading"><span class="panel__index">08</span> Decoration</summary>
+        <p class="hint">A little emoji or image sticker pinned to a corner of each message. Works with plain emoji or an image URL — no extra HTML needed.</p>
+
+        <label class="field field--checkbox">
+          <input type="checkbox" id="decorationEnabled" />
+          <span class="field__label">Show decoration</span>
+        </label>
+
+        <label class="field">
+          <span class="field__label">Emoji or image URL</span>
+          <input type="text" id="decorationContent" class="input" placeholder="✨ or https://example.com/sticker.png" />
+        </label>
+
+        <div class="emoji-picker" id="emojiPicker" aria-label="Quick emoji picker">
+          <button type="button" class="emoji-btn" data-emoji="✨">✨</button>
+          <button type="button" class="emoji-btn" data-emoji="🌸">🌸</button>
+          <button type="button" class="emoji-btn" data-emoji="💬">💬</button>
+          <button type="button" class="emoji-btn" data-emoji="⭐">⭐</button>
+          <button type="button" class="emoji-btn" data-emoji="🦋">🦋</button>
+          <button type="button" class="emoji-btn" data-emoji="🎀">🎀</button>
+          <button type="button" class="emoji-btn" data-emoji="🍡">🍡</button>
+          <button type="button" class="emoji-btn" data-emoji="💜">💜</button>
+        </div>
+
+        <label class="field">
+          <span class="field__label">Position</span>
+          <select id="decorationPosition" class="input">
+            <option value="top-right">Top right</option>
+            <option value="top-left">Top left</option>
+            <option value="bottom-right">Bottom right</option>
+            <option value="bottom-left">Bottom left</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field__label">Size <output id="decorationSizeOut" class="field__value"></output></span>
+          <input type="range" id="decorationSize" class="input input--range" min="12" max="40" step="1" />
+        </label>
+      </details>
+
+    </section>
+
+    <!-- RIGHT: Preview + Output -->
+    <section class="panel preview-col" aria-label="Preview and export">
+
+      <div class="panel__section">
+        <h2 class="panel__heading"><span class="panel__index">09</span> Monitor preview</h2>
+
+        <div class="monitor">
+          <div class="monitor__bezel">
+            <span class="monitor__corner monitor__corner--tl"></span>
+            <span class="monitor__corner monitor__corner--tr"></span>
+            <span class="monitor__corner monitor__corner--bl"></span>
+            <span class="monitor__corner monitor__corner--br"></span>
+            <div class="monitor__label">
+              <span class="rec-dot rec-dot--sm"></span> SOURCE PREVIEW · 400×600
+            </div>
+            <div class="monitor__screen">
+              <div class="chat-preview" id="chatPreview"></div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn--ghost" id="simulateBtn" type="button">▶ Simulate new message</button>
+      </div>
+
+      <div class="panel__section">
+        <h2 class="panel__heading"><span class="panel__index">10</span> Export CSS</h2>
+        <p class="hint">Copy this into your OBS Browser Source's <strong>Custom CSS</strong> field, or download it and link it from the HTML page you point OBS at.</p>
+
+        <pre class="code-output"><code id="cssOutput"></code></pre>
+
+        <div class="btn-row">
+          <button class="btn btn--primary" id="copyBtn" type="button">Copy CSS</button>
+          <button class="btn btn--secondary" id="downloadBtn" type="button">Download .css</button>
+        </div>
+
+        <details class="obs-help">
+          <summary>How to use this in OBS</summary>
+          <ol>
+            <li>In OBS, add a <strong>Browser Source</strong> to your scene.</li>
+            <li>Set width/height to match your chat area (e.g. 400×600).</li>
+            <li>Point the URL at your chat widget's page (Twitch/YouTube chat embed or your own HTML).</li>
+            <li>Paste the generated CSS into the Browser Source's <strong>Custom CSS</strong> box.</li>
+            <li>Check <strong>"Shutdown source when not visible"</strong> off, and enable <strong>"Refresh browser when scene becomes active"</strong> for reliability.</li>
+          </ol>
+        </details>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    Built for streamers. No data leaves your browser.
+  </footer>
+
+<script src="presets.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
